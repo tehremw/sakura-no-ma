@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-white: #FFFFFF;
+  --color-sakura-50: #FFF9FA;
+  --color-sakura-100: #FCEEF1;
+  --color-sakura-200: #F3D5DC;
+  --color-sakura-300: #F7B9C8;
+  --color-sakura-400: #F29BB2;
+  --color-charcoal: #36242B;
+  --color-charcoal-soft: #7A5C66;
+  --color-paper: #FFF9FA;
+  --color-accent: #E86F8A;
+  --color-accent-hover: #D65875;
+  --color-accent-ink: #A63D56;
+  --color-matcha: #5E8C6A;
+  --color-matcha-soft: #EAF4EC;
+  --color-sakura-muted: #F29BB2;
+  --font-display: var(--font-serif);
+  --animate-fade-in-up: fade-in-up .85s cubic-bezier(.2,.7,.2,1) both;
+  --animate-heart-pop: heart-pop .45s ease-out;
+  --animate-confirm-in: confirm-in .6s ease-out both;
+  --animate-soft-zoom: soft-zoom 18s ease-in-out infinite alternate;
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes heart-pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.45); }
+    70% { transform: scale(.9); }
+    100% { transform: scale(1); }
+  }
+  @keyframes confirm-in {
+    from { opacity: 0; transform: translateY(24px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes soft-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.055); }
+  }
+}
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body {
+  background: #FFF9FA;
+  color: #36242B;
+  font-family: var(--font-sans), sans-serif;
+}
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-serif), Georgia, serif; }
+button, input, select, textarea { font-family: var(--font-sans), sans-serif; }
+::selection { background: #E86F8A; color: #36242B; }
+:focus-visible { outline: 2px solid #D65875; outline-offset: 3px; }
+
+.eyebrow {
+  color: #A63D56;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.section-rule { height: 1px; background: #F3D5DC; }
+.surface-card { border: 1px solid #F3D5DC; background: #FFFFFF; }
+time, .tabular-nums { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+input, select, textarea { accent-color: #E86F8A; }
+input:not([type="checkbox"]):not(.bg-transparent):not(.reservation-control),
+select:not(.bg-transparent):not(.reservation-control),
+textarea:not(.bg-transparent):not(.reservation-control) {
+  border-color: #F3D5DC;
+  background-color: #FFFFFF;
+}
+input:not([type="checkbox"]):not(.reservation-control):focus,
+select:not(.reservation-control):focus,
+textarea:not(.reservation-control):focus {
+  border-color: #D65875;
+  outline: 2px solid rgba(232, 111, 138, .16);
+}
+input::placeholder, textarea::placeholder { color: #7A5C66; opacity: .8; }
+input.reservation-control, select.reservation-control, textarea.reservation-control {
+  border-color: #F3D5DC;
+  background-color: #FFFFFF;
+}
+input.reservation-control[aria-invalid="true"],
+select.reservation-control[aria-invalid="true"],
+textarea.reservation-control[aria-invalid="true"] {
+  border-color: #A63D56;
+}
+input.reservation-control:focus,
+select.reservation-control:focus,
+textarea.reservation-control:focus {
+  border-color: #E86F8A;
+  outline: 2px solid rgba(232, 111, 138, .3);
+  outline-offset: 1px;
+}
+
+@keyframes sakura-fall {
+  from {
+    transform: translate3d(0, -12vh, 0) rotate(var(--petal-start-rotation));
+  }
+  to {
+    transform: translate3d(var(--petal-drift), 110vh, 0) rotate(var(--petal-end-rotation));
+  }
+}
+@keyframes sakura-sway {
+  from { transform: translate3d(-9px, 0, 0) rotate(-17deg); }
+  to { transform: translate3d(9px, 0, 0) rotate(17deg); }
+}
+.sakura-petal {
+  animation: sakura-fall var(--petal-fall-duration) linear var(--petal-delay) infinite;
+  will-change: transform;
+}
+.sakura-petal-sway {
+  animation: sakura-sway var(--petal-sway-duration) ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.photo-frame { overflow: hidden; background: #FCEEF1; }
+.photo-frame img { transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .8s; }
+.photo-frame:hover img { transform: scale(1.055); }
+.sakura-wash { background: #FFF9FA; }
