@@ -1,6 +1,6 @@
 # Sakura no Ma — Japanese Restaurant Frontend
 
-**CS4032 Web Programming · Assignment 3 (Next.js Frontend) · BS Cyber Security, Semester 4, Fall 2026**
+**CS4032 Web Programming · Assignment 3 (Next.js Frontend) · BS Cyber Security, Semester 5, Fall 2026**
 
 | | |
 |---|---|
@@ -22,7 +22,7 @@ Sakura no Ma is a frontend for a Japanese restaurant. Visitors can browse an 18-
 
 **Tech stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4
 
-## How to run
+## How to run locally
 
 ```bash
 npm install
@@ -33,6 +33,10 @@ Open <http://localhost:3000>.
 For a production check: `npm run build` and then `npm start`.
 
 > An internet connection is needed: fonts load from Google Fonts (`next/font/google`) and the food photographs load from remote hosts (see *Image notes*).
+
+## Vercel Deployment 
+
+Live site < >
 
 ## Routes
 
@@ -90,20 +94,9 @@ Pages that only display data are Server Components. These files use `"use client
 - **Video demo:** TODO: paste Google Drive / YouTube (Unlisted) link here if the video is not uploaded to the portal
 - **Vercel deployment (bonus):** The app is being deployed on Vercel. Live link: TODO: paste the Vercel link here once the deployment is finished
 
-## Deployment (Vercel)
-
-The project is deployed from the GitHub repository using Vercel's standard Next.js setup:
-
-1. Import the GitHub repository in Vercel (**Add New → Project**).
-2. Keep the detected settings: framework **Next.js**, build command `npm run build`, install command `npm install`.
-3. No environment variables are needed, because the app uses mock data only.
-4. Click **Deploy**. Every push to `main` redeploys the site automatically.
-
-The deployed version is built from the same code as this repository.
-
 ## AI tools used
 
-- **Claude (Anthropic)** was used to help generate and refine code, debug, and write documentation. Every member reviewed the code in their own area and can explain it.
+- **Claude (Anthropic)** was used to help refine code. Every member reviewed the code in their own area and can explain it.
 
 ## Visual direction
 
