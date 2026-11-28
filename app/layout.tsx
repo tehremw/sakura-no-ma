@@ -41,7 +41,7 @@ export default function RootLayout({
         <SakuraPetals />
         {/* FavouritesProvider shares the favourites list with every page */}
         <FavouritesProvider>
-          <div className="flex min-h-screen flex-col">
+          <div className="relative z-10 flex min-h-screen flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />

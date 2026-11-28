@@ -5,7 +5,7 @@ interface HeroProps { japaneseTitle: string; title: string; subtitle: string; pr
 
 export default function Hero({ japaneseTitle, title, subtitle, primaryHref, primaryLabel, secondaryHref, secondaryLabel }: HeroProps) {
   return (
-    <section className="overflow-hidden bg-[#FFF9FA]">
+    <section className="overflow-hidden ">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 sm:px-10 sm:py-18 lg:grid-cols-12 lg:gap-8 lg:py-20">
         <div className="lg:col-span-5 lg:pr-8">
           <p className="eyebrow mb-6">Kyoto-inspired seasonal dining</p>

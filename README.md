@@ -36,7 +36,7 @@ For a production check: `npm run build` and then `npm start`.
 
 ## Vercel Deployment 
 
-Live site < >
+Live site <https://sakura-no-ma.vercel.app/>
 
 ## Routes
 

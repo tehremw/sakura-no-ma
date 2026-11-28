@@ -69,12 +69,13 @@ const PETALS: Petal[] = [
   { id: 38, left: 54, size: 15, fallDuration: 20, swayDuration: 5.2, delay: -11, opacity: 0.62, color: "#F7B9C8", drift: -28, rotation: -34 },
   { id: 39, left: 61, size: 17, fallDuration: 22, swayDuration: 4.5, delay: -14, opacity: 0.7, color: "#F29BB2", drift: 30, rotation: 36 },
   { id: 40, left: 68, size: 14, fallDuration: 25, swayDuration: 5.0, delay: -9, opacity: 0.58, color: "#FADCE4", drift: -32, rotation: -26 },
+
 ];
 
 const SakuraPetals: FC<SakuraPetalsProps> = () => (
   <div
     aria-hidden="true"
-    className="pointer-events-none fixed inset-0 z-40 overflow-hidden motion-reduce:hidden"
+    className="pointer-events-none fixed inset-x-0 bottom-0 top-[4.5rem] z-0 overflow-hidden motion-reduce:hidden"
   >
     {PETALS.map((petal) => {
       const style: PetalStyle = {

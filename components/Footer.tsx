@@ -12,7 +12,7 @@ interface FooterProps {
 
 const Footer: FC<FooterProps> = () => {
   return (
-    <footer className="mt-16 overflow-hidden rounded-t-[2rem] border border-b-0 border-[#F3D5DC] bg-[#FCEEF1] text-[#36242B]">
+    <footer className="mt-16 overflow-hidden rounded-t-[2rem] border border-b-0 border-[#F3D5DC] bg-[#FCEEF1]/80 text-[#36242B]">
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
         <div className="flex flex-col gap-2 border-b border-[#F3D5DC] py-7 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex items-center gap-3">

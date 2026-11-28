@@ -48,7 +48,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-[#F3D5DC] bg-[#FCEEF1]">
+      <section className="border-y border-[#F3D5DC] bg-[#FCEEF1]/80">
         <div className="mx-auto grid max-w-7xl gap-6 px-6 py-12 sm:px-10 sm:py-16 md:grid-cols-[.65fr_1.7fr_.65fr] md:items-center">
           <p className="eyebrow">Our dining philosophy</p>
           <blockquote className="font-display text-3xl leading-tight tracking-[-.02em] text-[#36242B] sm:text-4xl">
