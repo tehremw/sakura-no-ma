@@ -1,6 +1,5 @@
 "use client";
 // Client Component because it reads the live favourites count from context.
-// It is a tiny "island" so the Navbar itself can stay a Server Component.
 
 import { useFavourites } from "@/context/FavouritesContext";
 import type { FC } from "react";
