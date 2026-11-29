@@ -36,7 +36,7 @@ For a production check: `npm run build` and then `npm start`.
 
 ## Vercel Deployment 
 
-Live site <https://sakura-no-ma.vercel.app/>
+<a href="https://sakura-no-ma.vercel.app/" target="_blank" rel="noopener noreferrer">Live site</a>
 
 ## Routes
 
@@ -90,9 +90,10 @@ Pages that only display data are Server Components. These files use `"use client
 
 ## Links
 
-- **GitHub repository:** TODO: paste repo link here (public, or shared with the instructor)
-- **Video demo:** TODO: paste Google Drive / YouTube (Unlisted) link here if the video is not uploaded to the portal
-- **Vercel deployment (bonus):** The app is being deployed on Vercel. Live link: TODO: paste the Vercel link here once the deployment is finished
+- <a href="https://github.com/tehremw/sakura-no-ma" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+- <a href="https://drive.google.com/file/d/13RsUtH7dbNBOK8lKo2j5YaROtrzHjthW/view?usp=drive_link" target="_blank" rel="noopener noreferrer"> Video Demo </a>
+- <a href="https://sakura-no-ma.vercel.app/" target="_blank" rel="noopener noreferrer">Vercel deployment (bonus)</a>
+ : The app is deployed on Vercel. 
 
 ## AI tools used
 
