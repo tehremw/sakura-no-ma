@@ -82,8 +82,8 @@ Pages that only display data are Server Components. These files use `"use client
 
 | Member | Pages | Components | Other files |
 |--------|-------|------------|-------------|
-| **1 — AbdulRahim** (layout & homepage) | `app/layout.tsx`, `app/page.tsx`, `app/about/page.tsx`, `app/not-found.tsx` | `Navbar`, `Footer`, `Hero`, `SakuraPetals`, `ButtonLink`, `SectionHeading` | `app/globals.css` (sakura theme, animations), `app/favicon.ico`, project config |
-| **2 — Tehrem Wasim** (menu & dish details) | `app/menu/page.tsx`, `app/menu/[id]/page.tsx`, `app/menu/loading.tsx` | `MenuBrowser`, `SearchBar`, `CategoryFilter`, `SortSelect`, `DishCard`, `DishImage`, `DishCardSkeleton`, `CategoryCard` | `data/menu.ts`, `types/menu.ts`, `next.config.ts` (image hosts) |
+| **1 — Tehrem Wasim** (layout & homepage) | `app/layout.tsx`, `app/page.tsx`, `app/about/page.tsx`, `app/not-found.tsx` | `Navbar`, `Footer`, `Hero`, `SakuraPetals`, `ButtonLink`, `SectionHeading` | `app/globals.css` (sakura theme, animations), `app/favicon.ico`, project config |
+| **2 — AbdulRahim** (menu & dish details) | `app/menu/page.tsx`, `app/menu/[id]/page.tsx`, `app/menu/loading.tsx` | `MenuBrowser`, `SearchBar`, `CategoryFilter`, `SortSelect`, `DishCard`, `DishImage`, `DishCardSkeleton`, `CategoryCard` | `data/menu.ts`, `types/menu.ts`, `next.config.ts` (image hosts) |
 | **3 — Ramla Shamsher** (reservations & favourites) | `app/reservation/page.tsx`, `app/favourites/page.tsx` | `ReservationForm`, `ReservationSummary`, `FormField`, `FavouritesList`, `FavouriteButton`, `FavouritesBadge` | `context/FavouritesContext.tsx`, `data/reservation.ts`, `types/reservation.ts`, `lib/validateReservation.ts`, `lib/format.ts` |
 
 **Shared across members:** `ButtonLink` and `SectionHeading` are used on every page; `DishCard` (Member 2) is reused on Home, Menu, Dish detail and Favourites with different props; `FavouriteButton` (Member 3) is used inside `DishCard`; `FavouritesBadge` (Member 3) is used inside `Navbar`; `FavouritesProvider` (Member 3) wraps the layout (Member 1).
