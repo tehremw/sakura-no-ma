@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { requirePageActor } from "@/lib/authz";
 import ReservationForm from "@/components/ReservationForm";
 
 export const metadata: Metadata = {
@@ -13,7 +14,8 @@ const notes = [
   "Let us know about allergies or special requests in the notes field.",
 ];
 
-export default function ReservationPage() {
+export default async function ReservationPage() {
+  await requirePageActor("/reservation"); // second layer after proxy.ts: must be logged in
   return (
     <div className="min-h-[70vh]">
       <section className="rounded-b-[2rem] border-b border-[#F3D5DC] bg-[#FCEEF1]">
