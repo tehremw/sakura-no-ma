@@ -126,10 +126,10 @@ Status codes: `200/201` success · `400` invalid input · `401` not logged in ·
 | Bonus | Status |
 |---|---|
 | Third role (STAFF) with own pages and permissions | Built: `/staff` + API permissions |
-| AI feature (Vercel AI SDK) | Built: menu assistant on `/dashboard`, grounded in database data. Set `GOOGLE_GENERATIVE_AI_API_KEY` (or `OPENAI_API_KEY`); without a key it falls back to a database search |
-| OAuth login | Built: GitHub and Google buttons appear when `AUTH_GITHUB_ID/SECRET` or `AUTH_GOOGLE_ID/SECRET` are set. **Not tested with real keys.** |
-| Image upload | Built: signed Cloudinary upload in the admin dish form; hidden unless `CLOUDINARY_*` is set. **Not tested with real keys.** |
-| Vercel deployment | Deployed: https://sakura-no-ma.vercel.app/ (hosted PostgreSQL) |
+| AI feature (Vercel AI SDK) | Built: menu assistant on `/dashboard`, grounded in database data. Set `GOOGLE_GENERATIVE_AI_API_KEY`; without a key it falls back to a database search |
+| OAuth login | Built: GitHub and Google buttons appear when `AUTH_GITHUB_ID/SECRET` or `AUTH_GOOGLE_ID/SECRET` are set. |
+| Image upload | Built: signed Cloudinary upload in the admin dish form; hidden unless `CLOUDINARY_*` is set. |
+| Vercel deployment | Deployed |
 
 ### Deploying to Vercel with Neon or Supabase
 
