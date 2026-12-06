@@ -1,0 +1,119 @@
+// Prisma 7 schema for Sakura no Ma.
+// Connection URLs are NOT in this file any more (Prisma 7): they live in prisma.config.ts.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+  STAFF
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+// An account. passwordHash is a bcrypt hash, never the password itself.
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String?       // null for OAuth-only accounts
+  role         Role          @default(USER)
+  // Brute-force protection: wrong-password counter and temporary lock
+  failedLogins Int           @default(0)
+  lockedUntil  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  reservations Reservation[] // one-to-many: User -> Reservations
+  favourites   Favourite[]   // many-to-many with MenuItem through Favourite
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  position  Int        @default(0) // keeps the original menu order
+  imageUrl  String
+  menuItems MenuItem[] // one-to-many: Category -> MenuItems
+}
+
+model MenuItem {
+  id           String      @id @default(cuid())
+  slug         String      @unique // used in /menu/[slug]
+  name         String
+  japaneseName String
+  description  String
+  price        Int         // in Rs.
+  image        String
+  ingredients  String[]
+  isVegetarian Boolean     @default(false)
+  isPopular    Boolean     @default(false)
+  position     Int         @default(0)
+  categoryId   String
+  category     Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  favourites   Favourite[]
+
+  @@index([categoryId])
+  @@index([price])
+}
+
+// Explicit join model: User <-> MenuItem (many-to-many)
+model Favourite {
+  userId     String
+  menuItemId String
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@id([userId, menuItemId]) // composite key = a dish can only be saved once per user
+  @@index([menuItemId])
+}
+
+model RestaurantTable {
+  id           String        @id @default(cuid())
+  label        String        @unique // e.g. "T1"
+  capacity     Int
+  isActive     Boolean       @default(true)
+  reservations Reservation[]
+}
+
+model Reservation {
+  id              String            @id @default(cuid())
+  reference       String            @unique // SNM-XXXXXX, generated on the server
+  userId          String
+  tableId         String
+  name            String
+  phone           String
+  email           String
+  date            DateTime          @db.Date
+  timeSlot        String            // one of TIME_SLOTS, e.g. "7:00 PM"
+  guests          Int
+  specialRequests String            @default("")
+  status          ReservationStatus @default(PENDING)
+  // Double-booking guard: true while the booking holds its table slot, NULL once
+  // it is cancelled/completed. Postgres lets many NULLs share a unique index,
+  // so freed slots never collide, but two live bookings for the same
+  // table + date + time slot are rejected by the database itself.
+  holdsSlot       Boolean?          @default(true)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  table           RestaurantTable   @relation(fields: [tableId], references: [id], onDelete: Restrict)
+
+  @@unique([tableId, date, timeSlot, holdsSlot])
+  @@index([userId])
+  @@index([date, timeSlot])
+  @@index([status])
+}

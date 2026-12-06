@@ -1,0 +1,69 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="white", pad=0.4, nodesep=0.5, ranksep=1.3, fontname="DejaVu Sans", label="Sakura no Ma - ERD (PostgreSQL / Prisma)", labelloc=t, fontsize=22];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#A63D56", penwidth=1.6, arrowhead=none];
+
+  User [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFF9FA">
+   <TR><TD BGCOLOR="#E86F8A" COLSPAN="2"><B>User</B></TD></TR>
+   <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">id : String (cuid)</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">name : String</TD></TR>
+   <TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">email : String</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">passwordHash : String? (bcrypt)</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">role : Role (USER | ADMIN | STAFF)</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">failedLogins : Int</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">lockedUntil : DateTime?</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">createdAt, updatedAt</TD></TR></TABLE>>];
+
+  Reservation [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFF9FA">
+   <TR><TD BGCOLOR="#E86F8A" COLSPAN="2"><B>Reservation</B></TD></TR>
+   <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">id : String (cuid)</TD></TR>
+   <TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">reference : String (SNM-XXXXXX)</TD></TR>
+   <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">userId &#8594; User.id (Cascade)</TD></TR>
+   <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">tableId &#8594; RestaurantTable.id (Restrict)</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">name, phone, email : String</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">date : Date,  timeSlot : String</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">guests : Int,  specialRequests : String</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">status : PENDING | CONFIRMED | CANCELLED | COMPLETED</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">holdsSlot : Boolean? (true while live, NULL when freed)</TD></TR>
+   <TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT"><B>(tableId, date, timeSlot, holdsSlot)</B> = no double booking</TD></TR>
+   <TR><TD ALIGN="LEFT">IDX</TD><TD ALIGN="LEFT">userId; (date, timeSlot); status</TD></TR></TABLE>>];
+
+  RestaurantTable [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFF9FA">
+   <TR><TD BGCOLOR="#E86F8A" COLSPAN="2"><B>RestaurantTable</B></TD></TR>
+   <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">id : String (cuid)</TD></TR>
+   <TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">label : String (T1..T10)</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">capacity : Int</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">isActive : Boolean</TD></TR></TABLE>>];
+
+  Favourite [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#EAF4EC">
+   <TR><TD BGCOLOR="#42684D" COLSPAN="2"><FONT COLOR="white"><B>Favourite (join table)</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK,FK</TD><TD ALIGN="LEFT">userId &#8594; User.id (Cascade)</TD></TR>
+   <TR><TD ALIGN="LEFT">PK,FK</TD><TD ALIGN="LEFT">menuItemId &#8594; MenuItem.id (Cascade)</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">createdAt : DateTime</TD></TR>
+   <TR><TD ALIGN="LEFT">IDX</TD><TD ALIGN="LEFT">menuItemId</TD></TR></TABLE>>];
+
+  MenuItem [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFF9FA">
+   <TR><TD BGCOLOR="#E86F8A" COLSPAN="2"><B>MenuItem</B></TD></TR>
+   <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">id : String (cuid)</TD></TR>
+   <TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">slug : String (used in /menu/[slug])</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">name, japaneseName, description : String</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">price : Int,  image : String</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">ingredients : String[]</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">isVegetarian, isPopular : Boolean</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">position : Int</TD></TR>
+   <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">categoryId &#8594; Category.id (Restrict)</TD></TR>
+   <TR><TD ALIGN="LEFT">IDX</TD><TD ALIGN="LEFT">categoryId; price</TD></TR></TABLE>>];
+
+  Category [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFF9FA">
+   <TR><TD BGCOLOR="#E86F8A" COLSPAN="2"><B>Category</B></TD></TR>
+   <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">id : String (cuid)</TD></TR>
+   <TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">name : String</TD></TR>
+   <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">position : Int,  imageUrl : String</TD></TR></TABLE>>];
+
+  User -> Reservation [taillabel="1", headlabel="0..*", label="makes\n(one-to-many)"];
+  RestaurantTable -> Reservation [taillabel="1", headlabel="0..*", label="is booked in"];
+  User -> Favourite [taillabel="1", headlabel="0..*", label="saves"];
+  MenuItem -> Favourite [taillabel="1", headlabel="0..*", label="is saved in"];
+  Category -> MenuItem [taillabel="1", headlabel="0..*", label="groups\n(one-to-many)"];
+  {rank=same; User; RestaurantTable}
+}
