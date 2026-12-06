@@ -4,23 +4,39 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "postinstall": "prisma generate",
+    "typecheck": "tsc --noEmit",
+    "db:seed": "prisma db seed"
   },
   "dependencies": {
-    "next": "^16.4.6",
+    "@ai-sdk/google": "4.0.132",
+    "@ai-sdk/openai": "4.0.129",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "ai": "7.1.0",
+    "bcryptjs": "3.0.3",
+    "dotenv": "18.0.10",
+    "next": "16.5.0",
+    "next-auth": "5.0.0-beta.32",
+    "pg": "8.23.1",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.10.0",
+    "@types/pg": "8.23.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.0.0",
-    "eslint-config-next": "^16.4.6",
+    "eslint-config-next": "16.5.0",
+    "prisma": "7.10.1",
     "tailwindcss": "^4.1.17",
+    "tsx": "4.23.15",
     "typescript": "^5.7.2"
   }
 }
