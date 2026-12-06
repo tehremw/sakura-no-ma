@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import MenuBrowser from "@/components/MenuBrowser";
-import { categories, menuItems } from "@/data/menu";
+import { categories } from "@/data/menu";
+import { getAllDishes } from "@/lib/services/menu";
 
 export const metadata: Metadata = { title: "The Menu", description: "Explore the Sakura no Ma menu: sushi, ramen, donburi, tempura, desserts and drinks. Search, filter and sort the dishes." };
 interface MenuPageProps { searchParams: Promise<{ category?: string }>; }
 
 export default async function MenuPage({ searchParams }: MenuPageProps) {
   const { category } = await searchParams;
+  const menuItems = await getAllDishes(); // read straight from PostgreSQL
   const initialCategory = categories.find((name) => name === category) ?? "All";
   return (
     <div className="min-h-[70vh]">

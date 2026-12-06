@@ -6,7 +6,7 @@ import DishCard from "@/components/DishCard";
 import FavouriteButton from "@/components/FavouriteButton";
 import SectionHeading from "@/components/SectionHeading";
 import ButtonLink from "@/components/ButtonLink";
-import { getDishById, menuItems } from "@/data/menu";
+import { getDishBySlug, getRelatedDishes } from "@/lib/services/menu";
 import { formatPrice } from "@/lib/format";
 
 // In Next.js 16, params is a Promise, so we must await it
@@ -14,15 +14,10 @@ interface DishPageProps {
   params: Promise<{ id: string }>;
 }
 
-// Tell Next.js which ids exist so these pages are built ahead of time
-export function generateStaticParams() {
-  return menuItems.map((dish) => ({ id: dish.id }));
-}
-
 // Page title and description come from the dish itself
 export async function generateMetadata({ params }: DishPageProps): Promise<Metadata> {
   const { id } = await params;
-  const dish = getDishById(id);
+  const dish = await getDishBySlug(id);
 
   if (!dish) {
     return { title: "Dish not found", description: "This dish is not on our menu." };
@@ -33,7 +28,7 @@ export async function generateMetadata({ params }: DishPageProps): Promise<Metad
 // Server Component: reads the id from the URL and shows that dish
 export default async function DishPage({ params }: DishPageProps) {
   const { id } = await params;
-  const dish = getDishById(id);
+  const dish = await getDishBySlug(id);
 
   // Unknown id: show app/not-found.tsx
   if (!dish) {
@@ -41,9 +36,7 @@ export default async function DishPage({ params }: DishPageProps) {
   }
 
   // Up to 3 other dishes from the same category
-  const relatedDishes = menuItems
-    .filter((item) => item.category === dish.category && item.id !== dish.id)
-    .slice(0, 3);
+  const relatedDishes = await getRelatedDishes(dish.category, dish.id, 3);
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-10 sm:px-10 sm:py-14">

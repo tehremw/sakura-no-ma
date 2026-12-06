@@ -4,15 +4,18 @@ import SectionHeading from "@/components/SectionHeading";
 import DishCard from "@/components/DishCard";
 import CategoryCard from "@/components/CategoryCard";
 import ButtonLink from "@/components/ButtonLink";
-import { categories, categoryImages, menuItems } from "@/data/menu";
+import { categories, categoryImages } from "@/data/menu";
+import { getCategoryCounts, getPopularDishes } from "@/lib/services/menu";
 
 export const metadata: Metadata = {
   title: "Home",
   description: "A quiet Japanese dining room for seasonal sushi, ramen and thoughtful hospitality. Explore Sakura no Ma and reserve a table.",
 };
 
-export default function HomePage() {
-  const popularDishes = menuItems.filter((dish) => dish.isPopular);
+// Server Component: popular dishes and category counts come from the database
+export default async function HomePage() {
+  const popularDishes = await getPopularDishes();
+  const categoryCounts = await getCategoryCounts();
 
   return (
     <>
@@ -73,7 +76,7 @@ export default function HomePage() {
               key={category}
               category={category}
               image={categoryImages[category]}
-              count={menuItems.filter((dish) => dish.category === category).length}
+              count={categoryCounts[category] ?? 0}
             />
           ))}
         </div>
