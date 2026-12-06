@@ -61,7 +61,7 @@ Automated checks against a running app (`npm run build && npm start`, then in an
 
 The project PDF mentions both MongoDB and PostgreSQL. We chose **PostgreSQL** because the PDF also requires committed migrations and `npx prisma migrate dev`, and Prisma Migrate only works with SQL databases (MongoDB uses `prisma db push`, which creates no migration history). PostgreSQL also gives us real foreign keys and unique constraints, which we use to prevent double-booking.
 
-**Pooled vs direct connection.** Hosted databases (Neon `-pooler` host, Supabase port 6543) hand out *pooled* connection strings that are fine for the running app but not for migrations. So `.env` has two variables: `DATABASE_URL` (the app uses it, pooled is fine) and `DIRECT_URL` (migrations use it when set; leave empty locally). `prisma.config.ts` picks `DIRECT_URL  DATABASE_URL` for the CLI.
+**Pooled vs direct connection.** Hosted databases (Neon `-pooler` host, Supabase port 6543) hand out *pooled* connection strings that are fine for the running app but not for migrations. So `.env` has two variables: `DATABASE_URL` (the app uses it, pooled is fine) and `DIRECT_URL` (migrations use it when set; leave empty locally). `prisma.config.ts` uses `DIRECT_URL` for the CLI when it is set, and `DATABASE_URL` otherwise.
 
 ## Architecture in one picture
 
@@ -129,7 +129,7 @@ Status codes: `200/201` success · `400` invalid input · `401` not logged in ·
 | AI feature (Vercel AI SDK) | Built: menu assistant on `/dashboard`, grounded in database data. Set `GOOGLE_GENERATIVE_AI_API_KEY` (or `OPENAI_API_KEY`); without a key it falls back to a database search |
 | OAuth login | Built: GitHub and Google buttons appear when `AUTH_GITHUB_ID/SECRET` or `AUTH_GOOGLE_ID/SECRET` are set. **Not tested with real keys.** |
 | Image upload | Built: signed Cloudinary upload in the admin dish form; hidden unless `CLOUDINARY_*` is set. **Not tested with real keys.** |
-| Vercel deployment | Deployment-ready |
+| Vercel deployment | Deployed: https://sakura-no-ma.vercel.app/ (hosted PostgreSQL) |
 
 ### Deploying to Vercel with Neon or Supabase
 
@@ -147,9 +147,9 @@ Passwords: bcrypt cost 12 (never stored or returned in plain text) · sessions: 
 
 | Member | Roll no. | What they built |
 |---|---|---|
-| AbdulRahim | 24I-2065 | TODO |
-| Tehrem Wasim | 24I-2102 | TODO |
-| Ramla Shamsher | 24I-2039 | TODO |
+| AbdulRahim (group leader) | 24I-2065 | **Foundations and security.** Project setup, configs, shared helpers and the original Assignment 3 files.<br>**Authentication:** register, login, logout, bcrypt password hashing, login lockout, Auth.js setup (`auth.ts`, `auth.config.ts`, `lib/services/users.ts`, login and register pages and forms).<br>**Authorisation:** role helpers (`lib/authz.ts`) and `proxy.ts` with `lib/safeRedirect.ts`.<br>**API:** `/api/register`, `/api/me`, `/api/users`, `/api/tables`, `/api/upload`, plus the shared error format (`lib/api.ts`).<br>**Admin pages:** users (role management) and tables.<br>**Validation and secrets:** `lib/validation.ts`, `.env.example`, `.gitignore`.<br>**Bonuses:** OAuth login (GitHub and Google), signed image-upload endpoint, Vercel deployment.<br>**Docs and testing:** Postman collection and the test scripts in `scripts/`. |
+| Tehrem Wasim | 24I-2102 | **Database and menu.** Prisma schema, migrations, seed script, shared Prisma client (`lib/prisma.ts`) and the ERD (`docs/erd.png`).<br>**Menu API:** full CRUD with search, filter, sort and pagination (`app/api/menu/**`, `lib/services/menu.ts`).<br>**Favourites:** API, Server Actions and the favourites context.<br>**Admin menu:** create, edit and delete dishes (`app/actions/admin.ts`, `app/admin/menu/**`).<br>**Public pages connected to the database:** home, menu, dish detail and favourites.<br>**Bonus:** the image field in the admin dish form. |
+| Ramla Shamsher | 24I-2039 | **Reservations.** API (`app/api/reservations/**`), service layer (`lib/services/reservations.ts`), Server Actions (`app/actions/reservations.ts`) and the reservation validation schema (`lib/validateReservation.ts`).<br>**Double-booking protection** and ownership checks on reservations.<br>**Dashboards:** user dashboard, admin overview and admin reservations page.<br>**Staff area:** the `/staff` page (third role bonus).<br>**Loading and error pages:** `loading.tsx`, `error.tsx`, `ErrorPanel` and `PageLoading` components.<br>**Bonus:** AI menu assistant (`lib/services/assistant.ts`, `app/api/assistant/**`, `components/MenuAssistant.tsx`). |
 
 ## AI tools used
 Claude used to refine code and fix errors. 
