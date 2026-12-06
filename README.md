@@ -13,7 +13,7 @@
 
 | | |
 |---|---|
-| Video demo | **TODO: paste Google Drive link (Anyone with the link → Viewer; test in incognito)** |
+| Video demo | **https://drive.google.com/file/d/1gXTWBkyASW8lRqG_yA1-3lzLXgo2Azbo/view?usp=drive_link** |
 | Live deployment | **https://sakura-no-ma.vercel.app/** |
 | Repository | **https://github.com/tehremw/sakura-no-ma** |
 
