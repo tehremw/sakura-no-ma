@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { FC } from "react";
 import FavouritesBadge from "@/components/FavouritesBadge";
+import { logoutAction } from "@/app/actions/auth";
 
 const links = [
   { href: "/", label: "Home" },
@@ -14,11 +15,21 @@ const links = [
 
 const linkClass = "inline-flex items-center gap-2 rounded-full px-3 py-2 text-[10px] font-semibold uppercase tracking-[.13em] text-[#7A5C66] transition-colors hover:bg-[#FCEEF1] hover:text-[#A63D56]";
 
-interface NavbarProps {
-  children?: never;
+// The logged-in user (or null). Only used to choose which links to show; the
+// pages themselves are protected on the server.
+export interface NavUser {
+  name: string;
+  role: "USER" | "ADMIN" | "STAFF";
 }
 
-const Navbar: FC<NavbarProps> = () => {
+interface NavbarProps {
+  children?: never;
+  user: NavUser | null;
+}
+
+const Navbar: FC<NavbarProps> = ({ user }) => {
+  const accountHref = user?.role === "ADMIN" ? "/admin" : user?.role === "STAFF" ? "/staff" : "/dashboard";
+  const accountLabel = user?.role === "ADMIN" ? "Admin" : user?.role === "STAFF" ? "Staff" : "Dashboard";
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -86,6 +97,33 @@ const Navbar: FC<NavbarProps> = () => {
                 Favourites <FavouritesBadge />
               </Link>
             </li>
+            {user ? (
+              <>
+                <li>
+                  <Link
+                    href={accountHref}
+                    className={`${linkClass} ${isActive(accountHref) ? "bg-[#FCEEF1] text-[#A63D56]" : ""}`}
+                    aria-current={isActive(accountHref) ? "page" : undefined}
+                  >
+                    {accountLabel}
+                  </Link>
+                </li>
+                <li>
+                  <form action={logoutAction}>
+                    <button type="submit" className={linkClass}>Log out</button>
+                  </form>
+                </li>
+              </>
+            ) : (
+              <>
+                <li>
+                  <Link href="/login" className={`${linkClass} ${isActive("/login") ? "bg-[#FCEEF1] text-[#A63D56]" : ""}`}>Log in</Link>
+                </li>
+                <li className="hidden xl:block">
+                  <Link href="/register" className={`${linkClass} ${isActive("/register") ? "bg-[#FCEEF1] text-[#A63D56]" : ""}`}>Register</Link>
+                </li>
+              </>
+            )}
             <li>
               <Link href="/reservation" className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#E86F8A] px-5 text-[10px] font-bold uppercase tracking-[.12em] text-[#36242B] shadow-[0_6px_20px_rgba(232,111,138,0.22)] transition-colors hover:bg-[#B74460] hover:text-white">
                 Reserve a Table
@@ -118,6 +156,21 @@ const Navbar: FC<NavbarProps> = () => {
         >
           Favourites <FavouritesBadge />
         </Link>
+        {user ? (
+          <>
+            <Link href={accountHref} className={`${linkClass} w-full justify-start py-3`} onClick={() => setMenuOpen(false)}>
+              {accountLabel}
+            </Link>
+            <form action={logoutAction}>
+              <button type="submit" className={`${linkClass} w-full justify-start py-3`}>Log out</button>
+            </form>
+          </>
+        ) : (
+          <>
+            <Link href="/login" className={`${linkClass} w-full justify-start py-3`} onClick={() => setMenuOpen(false)}>Log in</Link>
+            <Link href="/register" className={`${linkClass} w-full justify-start py-3`} onClick={() => setMenuOpen(false)}>Register</Link>
+          </>
+        )}
         <Link
           href="/reservation"
           className="mt-3 inline-flex min-h-11 items-center justify-center rounded-full bg-[#E86F8A] px-5 text-[10px] font-bold uppercase tracking-[.12em] text-[#36242B] shadow-[0_6px_20px_rgba(232,111,138,0.22)] transition-colors hover:bg-[#B74460] hover:text-white"
