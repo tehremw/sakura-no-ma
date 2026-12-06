@@ -1,7 +1,6 @@
 # Sakura no Ma — Full-Stack Restaurant Menu & Table Reservation
 
 **CS4032 Web Programming — Semester Project (Fall 2026, BS Cyber Security, Semester 4)**
-*"Each group turns its Assignment 3 frontend into a complete full-stack Next.js application. It needs a real database, API endpoints, Server Components, login and logout, role-based authorisation, and middleware."*
 
 | | |
 |---|---|
@@ -15,8 +14,8 @@
 | | |
 |---|---|
 | Video demo | **TODO: paste Google Drive link (Anyone with the link → Viewer; test in incognito)** |
-| Live deployment | **TODO: paste Vercel URL, or delete this row if not deployed** |
-| Repository | **TODO: paste GitHub/GitLab URL** |
+| Live deployment | **https://sakura-no-ma.vercel.app/** |
+| Repository | **https://github.com/tehremw/sakura-no-ma** |
 
 ## Roles
 
@@ -62,7 +61,7 @@ Automated checks against a running app (`npm run build && npm start`, then in an
 
 The project PDF mentions both MongoDB and PostgreSQL. We chose **PostgreSQL** because the PDF also requires committed migrations and `npx prisma migrate dev`, and Prisma Migrate only works with SQL databases (MongoDB uses `prisma db push`, which creates no migration history). PostgreSQL also gives us real foreign keys and unique constraints, which we use to prevent double-booking.
 
-**Pooled vs direct connection.** Hosted databases (Neon `-pooler` host, Supabase port 6543) hand out *pooled* connection strings that are fine for the running app but not for migrations. So `.env` has two variables: `DATABASE_URL` (the app uses it, pooled is fine) and `DIRECT_URL` (migrations use it when set; leave empty locally). `prisma.config.ts` picks `DIRECT_URL ?? DATABASE_URL` for the CLI.
+**Pooled vs direct connection.** Hosted databases (Neon `-pooler` host, Supabase port 6543) hand out *pooled* connection strings that are fine for the running app but not for migrations. So `.env` has two variables: `DATABASE_URL` (the app uses it, pooled is fine) and `DIRECT_URL` (migrations use it when set; leave empty locally). `prisma.config.ts` picks `DIRECT_URL  DATABASE_URL` for the CLI.
 
 ## Architecture in one picture
 
@@ -130,7 +129,7 @@ Status codes: `200/201` success · `400` invalid input · `401` not logged in ·
 | AI feature (Vercel AI SDK) | Built: menu assistant on `/dashboard`, grounded in database data. Set `GOOGLE_GENERATIVE_AI_API_KEY` (or `OPENAI_API_KEY`); without a key it falls back to a database search |
 | OAuth login | Built: GitHub and Google buttons appear when `AUTH_GITHUB_ID/SECRET` or `AUTH_GOOGLE_ID/SECRET` are set. **Not tested with real keys.** |
 | Image upload | Built: signed Cloudinary upload in the admin dish form; hidden unless `CLOUDINARY_*` is set. **Not tested with real keys.** |
-| Vercel deployment | Deployment-ready; **not deployed** (see below) |
+| Vercel deployment | Deployment-ready |
 
 ### Deploying to Vercel with Neon or Supabase
 
@@ -146,8 +145,6 @@ Passwords: bcrypt cost 12 (never stored or returned in plain text) · sessions: 
 
 ## Contribution table
 
-**TODO (the group must fill this in honestly — we did not invent the split):**
-
 | Member | Roll no. | What they built |
 |---|---|---|
 | AbdulRahim | 24I-2065 | TODO |
@@ -155,6 +152,6 @@ Passwords: bcrypt cost 12 (never stored or returned in plain text) · sessions: 
 | Ramla Shamsher | 24I-2039 | TODO |
 
 ## AI tools used
+Claude used to refine code and fix errors. 
 
-**TODO (the group must list the tools they actually used and for what, e.g. "Claude — scaffolded the full-stack conversion; we reviewed, tested and can explain every file").**
-Note: the app itself uses the Vercel AI SDK for the optional menu assistant (see Bonus features).
+Note: the app itself uses the Vercel AI SDK for the optional menu assistant (Bonus feature).
